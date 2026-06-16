@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Companies & Trusts — Reference & Data-Capture Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16282A; --ink-soft:#516160; --ink-faint:#7C8A88;
+    --paper:#EEF0E9; --paper-2:#F7F8F2;
+    --line:#D3D7CB; --line-soft:#E2E5DB;
+    --petrol:#0E5D5A; --petrol-deep:#0A4543;
+    --brass:#A2722A; --brass-soft:#C39A52;
+    --green:#2F7A55;
+    --accent:var(--petrol); --accent-deep:var(--petrol-deep);
+    --shadow:0 1px 0 rgba(22,40,42,.04), 0 18px 40px -28px rgba(22,40,42,.35);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 1px 1px, rgba(22,40,42,.05) 1px, transparent 0);
+    background-size:26px 26px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep)}
+
+  .topbar{border-top:3px solid var(--ink)}
+  .masthead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 12px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .masthead .right{color:var(--ink-faint)}
+  .badge-draft{display:inline-block;background:var(--brass);color:#fff;border-radius:5px;padding:2px 8px;letter-spacing:.12em;font-size:10.5px}
+
+  .hero{padding:56px 0 26px}
+  .hero h1{font-size:clamp(38px,7vw,76px);max-width:14ch}
+  .hero h1 em{font-style:italic;color:var(--accent-deep)}
+  .standfirst{margin-top:22px;max-width:62ch;font-size:18px;color:var(--ink-soft)}
+  .standfirst b{color:var(--ink);font-weight:600}
+
+  /* in-page nav */
+  .pagenav{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .pagenav a{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:7px 13px;transition:all .15s}
+  .pagenav a:hover{border-color:var(--ink);color:var(--ink)}
+
+  .distinction{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:40px 0 8px}
+  .dcard{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:26px 26px 24px;position:relative;overflow:hidden}
+  .dcard .mark{margin-bottom:16px;display:block}
+  .dcard .tag{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+  .dcard h3{font-size:23px;margin:6px 0 8px}
+  .dcard p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+  .dcard.company{box-shadow:inset 4px 0 0 var(--petrol)}
+  .dcard.trust{box-shadow:inset 4px 0 0 var(--brass)}
+  .dcard.company h3{color:var(--petrol-deep)}
+  .dcard.trust h3{color:#7c531a}
+
+  section.block{padding:50px 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(26px,3.6vw,34px)}
+  .section-head p{margin:6px 0 0;color:var(--ink-soft);font-size:14.5px;max-width:52ch}
+
+  .toggle{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper-2)}
+  .toggle button{appearance:none;border:0;background:transparent;cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;color:var(--ink-soft);transition:color .18s, background .18s}
+  .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .scroll-hint{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 8px;display:none}
+  .matrix-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper-2);box-shadow:var(--shadow)}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px}
+  thead th{position:sticky;top:0;background:var(--paper-2);text-align:left;vertical-align:bottom;padding:18px 16px 14px;border-bottom:2px solid var(--ink)}
+  thead th .jcode{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent-deep)}
+  thead th .jname{display:block;font-family:"Spectral",serif;font-size:18px;font-weight:600;margin-top:3px}
+  thead th .jform{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-faint);letter-spacing:.06em;margin-top:2px;text-transform:uppercase}
+  th.rowhead, td.rowhead{position:sticky;left:0;z-index:2;background:var(--paper-2);text-align:left;font-family:"Inter",sans-serif;font-weight:600;font-size:13px;color:var(--ink);min-width:172px;max-width:172px;border-right:1px solid var(--line)}
+  thead th.rowhead{z-index:3;border-bottom:2px solid var(--ink)}
+  tbody td{padding:14px 16px;font-size:13.5px;color:var(--ink-soft);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.45;min-width:150px}
+  tbody td.rowhead{padding:14px 16px}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover td{background:rgba(14,93,90,.05)}
+  tbody tr.is-trust:hover td{background:rgba(162,114,42,.06)}
+  tbody tr:hover td.rowhead{background:#eef1e7}
+  tbody tr.master td{background:rgba(22,40,42,.035);font-weight:500;color:var(--ink)}
+  tbody tr.master:hover td{background:rgba(22,40,42,.06)}
+  .pill{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+  .note-public{color:var(--petrol-deep);font-weight:600}
+
+  /* likelihood badges for Government ID row */
+  .like{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:2px 6px;color:#fff;margin-bottom:5px}
+  .like.definite{background:var(--green)}
+  .like.maybe{background:var(--brass)}
+  .like.rare{background:var(--ink-faint)}
+  .idnote{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+  .matrix-note{margin:12px 2px 0;font-size:12.5px;color:var(--ink-soft);display:none}
+  .matrix-note .key{display:inline-flex;align-items:center;gap:6px;margin-right:16px}
+  .matrix-note .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .jcard{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+  .jcard .head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line-soft);padding-bottom:12px;margin-bottom:14px}
+  .jcard .head .code{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;color:var(--accent-deep);letter-spacing:.08em}
+  .jcard .head .nm{font-family:"Spectral",serif;font-size:21px;font-weight:600}
+  .jcard .head .fm{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-faint);text-transform:uppercase}
+  .jblock{margin-bottom:13px}
+  .jblock .lab{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);display:inline-flex;align-items:center;gap:6px;margin-bottom:5px}
+  .jblock .lab::before{content:"";width:7px;height:7px;border-radius:50%}
+  .jblock.company .lab::before{background:var(--petrol)}
+  .jblock.trust .lab::before{background:transparent;border:2px solid var(--brass);width:8px;height:8px}
+  .jblock p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--ink);color:var(--paper);border-radius:6px;padding:3px 8px}
+
+  /* ---------- DATA CAPTURE ---------- */
+  .capture-intro{background:var(--paper-2);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:12px;padding:20px 24px;margin-bottom:26px}
+  .capture-intro p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+  .capture-intro p+p{margin-top:10px}
+  .capture-intro b{color:var(--ink)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 24px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .legend .key{display:inline-flex;align-items:center;gap:7px}
+  .req{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 7px;color:#fff;white-space:nowrap}
+  .req.core{background:var(--petrol)}
+  .req.cond{background:var(--brass)}
+  .req.opt{background:var(--ink-faint)}
+  .capnav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+  .capnav a{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:6px 12px;transition:all .15s}
+  .capnav a:hover{border-color:var(--ink);color:var(--ink)}
+  .fieldgroup{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden;scroll-margin-top:20px}
+  .fieldgroup>h3{display:flex;align-items:baseline;gap:10px;padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+  .fieldgroup>h3 .num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--brass)}
+  .fieldgroup>h3 .gt{font-size:20px}
+  .fieldgroup .gnote{padding:10px 22px 0;font-size:13px;color:var(--ink-faint);font-style:italic}
+  table.ftable{width:100%;min-width:0;border-collapse:collapse}
+  table.ftable th{text-align:left;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;padding:12px 22px 8px;border-bottom:1px solid var(--line-soft)}
+  table.ftable td{padding:11px 22px;font-size:13.5px;color:var(--ink-soft);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.45}
+  table.ftable tr:last-child td{border-bottom:0}
+  table.ftable td.fld{font-family:"Inter",sans-serif;font-weight:600;color:var(--ink);width:30%}
+  table.ftable td.rq{width:96px;white-space:nowrap}
+  table.ftable td .opts{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+  table.ftable tr:hover td{background:rgba(22,40,42,.025)}
+
+  .patterns{background:var(--ink);color:var(--paper);border-radius:16px;padding:40px clamp(24px,4vw,46px)}
+  .patterns .eyebrow{color:var(--brass-soft)}
+  .patterns h2{color:var(--paper);font-size:clamp(24px,3.4vw,32px);margin:10px 0 22px;max-width:24ch}
+  .ptwo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .ptwo .ttl{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-soft);margin-bottom:8px}
+  .ptwo p{margin:0;color:#C9D2CF;font-size:14.5px;line-height:1.6}
+  .ptwo p b{color:var(--paper);font-weight:600}
+
+  .callout{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:22px}
+  .callout h4{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+  .callout p{margin:0 0 10px;font-size:13.5px;color:var(--ink-soft)}
+  .callout p:last-child{margin-bottom:0}
+  .callout b{color:var(--ink)}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);margin-top:50px}
+  footer .disc{font-size:12.5px;color:var(--ink-faint);max-width:74ch;line-height:1.6}
+  footer .stamp{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+
+  @media (max-width:820px){
+    .distinction{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .ptwo{grid-template-columns:1fr;gap:20px}
+    .scroll-hint{display:block}
+    table.ftable td.fld{width:auto}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:40px 0 18px}
+    .masthead{flex-direction:column;gap:4px;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="wrap">
+  <div class="masthead">
+    <span>Entities &amp; Identification — Reference</span>
+    <span class="right"><span class="badge-draft">Draft for review</span></span>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="eyebrow">Companies vs Trusts · six jurisdictions</p>
+    <h1>One is a <em>person</em>. The other is a <em>relationship</em>.</h1>
+    <p class="standfirst">Nearly every difference in how a vehicle is named, numbered, and regulated traces back to one question: <b>is it a legal person in its own right?</b> This page compares companies and trusts across Singapore, the US, Australia, the UK, Hong Kong, and New Zealand — and sets out a <b>proposed set of data-capture fields for trusts</b> for your review.</p>
+    <nav class="pagenav">
+      <a href="#matrix">Comparison</a>
+      <a href="#dossier">Jurisdiction dossier</a>
+      <a href="#capture">Data capture (for review)</a>
+      <a href="#patterns">What it reveals</a>
+    </nav>
+  </header>
+
+  <!-- MATRIX -->
+  <section class="block" id="matrix">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Side by side</p>
+        <h2 id="matrix-title">How companies compare</h2>
+        <p id="matrix-sub">Identification and regulation for the standard private limited company in each place.</p>
+      </div>
+      <div class="toggle" role="group" aria-label="Choose entity type">
+        <button id="btn-companies" aria-pressed="true">Companies</button>
+        <button id="btn-trusts" aria-pressed="false">Trusts</button>
+      </div>
+    </div>
+    <p class="scroll-hint">↔ Scroll the table sideways</p>
+    <div class="matrix-scroll">
+      <table id="matrix-table"><thead id="matrix-head"></thead><tbody id="matrix-body"></tbody></table>
+    </div>
+    <p class="matrix-note" id="matrix-note"></p>
+  </section>
+
+  <!-- DOSSIER -->
+  <section class="block" id="dossier">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Jurisdiction by jurisdiction</p>
+        <h2>The dossier</h2>
+        <p>Each entry shows the company vehicle and the trust position, with the identifiers each one carries.</p>
+      </div>
+    </div>
+    <div class="grid" id="dossier-grid"></div>
+  </section>
+
+  <!-- DATA CAPTURE -->
+  <section class="block" id="capture">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Proposed schema</p>
+        <h2>Data capture for trusts</h2>
+        <p>The fields we propose to capture for a trust in the practice-management app. Shared for your opinion and validation.</p>
+      </div>
+    </div>
+
+    <div class="capture-intro">
+      <p>This is a <b>common capture surface</b> for trusts across all six jurisdictions. A trust is the same relationship everywhere; what varies is the identification and disclosure layer — so identifiers are an <b>optional, repeatable</b> field with <b>none required at creation</b>, not a single "registration number."</p>
+      <p><b>We'd value your view on:</b> any field that is missing, any we should drop, and where your jurisdiction would make a field mandatory rather than optional.</p>
+    </div>
+
+    <div class="legend">
+      <span class="key"><span class="req core">Core</span> capture for every trust</span>
+      <span class="key"><span class="req cond">Conditional</span> depends on jurisdiction / activity / role</span>
+      <span class="key"><span class="req opt">Optional</span> useful, not essential</span>
+    </div>
+
+    <nav class="capnav" id="capnav"></nav>
+    <div id="capture-groups"></div>
+
+    <div class="callout">
+      <h4>Scope &amp; jurisdiction notes</h4>
+      <p><b>Business trusts:</b> the Singapore <b>registered business trust</b> (Business Trusts Act, MAS-registered, unitholders, company-like) is out of scope. But ordinary <b>trading trusts and unit trusts are common privately in Australia and New Zealand</b> and stay in scope — the Personal/Business flag shouldn't quietly exclude them.</p>
+      <p><b>UK TRS:</b> covers <b>most</b> express trusts (not literally all — some will trusts in their first two years and various pension/charitable/statutory trusts are excluded). The register is <b>not public</b>, but is accessible to <b>HMRC, law enforcement, and legitimate-interest requesters</b>.</p>
+      <p>Which fields are legally <b>mandatory</b> varies by jurisdiction and is changing fast (UK TRS, NZ IRD disclosure, beneficial-ownership reform). Treat this as the capture list; layer jurisdiction-specific required-field rules on top. Information current as of June 2026; not legal advice.</p>
+    </div>
+  </section>
+
+  <!-- PATTERNS -->
+  <section class="block" id="patterns">
+    <div class="patterns">
+      <p class="eyebrow">What the set reveals</p>
+      <h2>The companies converge. The trusts split on visibility.</h2>
+      <div class="ptwo">
+        <div>
+          <div class="ttl">Companies — same idea, different plumbing</div>
+          <p>Every jurisdiction lands in the same conceptual place: a separate legal person with a unique name, a registry number, and a tax number. The variation is mechanical — <b>how many numbers, who issues them, and whether one identifier unifies them.</b> Singapore (UEN), Hong Kong (UBI) and New Zealand (NZBN) lead with a single cross-government number; the US and UK still split registry and tax IDs.</p>
+        </div>
+        <div>
+          <div class="ttl">Trusts — how visible to the state?</div>
+          <p>The real divide is transparency. <b>The UK sits at one end</b> with mandatory registration of the trusts themselves; New Zealand reaches similar visibility through tax disclosure rather than a registry. <b>Hong Kong and the US</b> — and private trusts in Singapore and Australia — sit at the private end, with no general trust register, surfacing mainly through tax and the rules of any companies they own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="stamp">End of record · draft for portfolio-company review</p>
+    <p class="disc">General information, current as of June 2026, and not legal or tax advice — beneficial-ownership, identity-verification and trust-disclosure regimes are changing quickly in several of these jurisdictions. The "company" rows reflect the standard private company limited by shares; rules differ for public, listed, guarantee, and other structures. The data-capture fields are a proposal for discussion, not a compliance specification.</p>
+  </footer>
+</div>
+
+<script>
+  const J = [
+    {code:'SG', name:'Singapore',      form:'Pte Ltd'},
+    {code:'US', name:'United States',  form:'Inc'},
+    {code:'AU', name:'Australia',      form:'Pty Ltd'},
+    {code:'UK', name:'United Kingdom', form:'Ltd'},
+    {code:'HK', name:'Hong Kong',      form:'Ltd'},
+    {code:'NZ', name:'New Zealand',    form:'Ltd'},
+  ];
+
+  const COMPANIES = [
+    {f:'Legal status', master:true, c:{SG:'Separate legal person',US:'Separate legal person',AU:'Separate legal person',UK:'Separate legal person',HK:'Separate legal person',NZ:'Separate legal person'}},
+    {f:'Registry / regulator', c:{SG:'ACRA',US:'Secretary of State (per state)',AU:'ASIC',UK:'Companies House',HK:'Companies Registry',NZ:'Companies Office (MBIE)'}},
+    {f:'Governing law', c:{SG:'Companies Act 1967',US:'State corporation statute',AU:'Corporations Act 2001',UK:'Companies Act 2006',HK:'Companies Ordinance (Cap. 622)',NZ:'Companies Act 1993'}},
+    {f:'Unique name required', c:{SG:'Yes — ACRA-approved',US:'Yes + corporate designator',AU:'Yes (or use the ACN)',UK:'Yes — ends "Ltd"',HK:'Yes — ends "Limited"/有限公司',NZ:'Yes — ends "Ltd"'}},
+    {f:'Registry ID number', c:{SG:{pill:'UEN'},US:'State file number',AU:{pill:'ACN'},UK:{pill:'CRN'},HK:{pill:'CRN'},NZ:'Company number (13-digit)'}},
+    {f:'Tax ID number', c:{SG:'UEN (dual-purpose)',US:{pill:'EIN'},AU:'ABN + TFN',UK:'UTR + VAT no.',HK:{pill:'BRN'},NZ:'IRD number'}},
+    {f:'Single cross-gov identifier', c:{SG:{pill:'UEN'},US:'None (state vs federal)',AU:{pill:'ABN'},UK:'None (CRN vs UTR)',HK:'UBI = BRN (since 2023)',NZ:{pill:'NZBN'}}},
+    {f:'Beneficial-ownership regime', c:{SG:'Register of controllers (RORC)',US:'Paused for domestic entities',AU:'Reforms ongoing',UK:{public:true,t:'PSC register'},HK:'Significant Controllers Register (private)',NZ:'None yet — reforms in progress'}},
+    {f:'Identity verification', c:{SG:'ACRA director checks',US:'Varies by state',AU:'Director ID (via ABRS)',UK:'Mandatory under ECCTA (by Nov 2026)',HK:'KYC via licensed TCSP',NZ:'No formal regime'}},
+    {f:'Ongoing filings', c:{SG:'Annual return + financials',US:'State annual report / franchise tax',AU:'Annual review + solvency',UK:'Confirmation statement + accounts',HK:'Annual return + BR renewal',NZ:'Annual return'}},
+  ];
+
+  const TRUSTS = [
+    {f:'Legal status', master:true, c:{SG:'Not a legal person',US:'Not a legal person',AU:'Not a legal person',UK:'Not a legal person',HK:'Not a legal person',NZ:'Not a legal person'}},
+    {f:'Unique legal name', c:{SG:'No',US:'No',AU:'No',UK:'No',HK:'No',NZ:'No'}, flag:'no'},
+    {f:'Central registration of the trust', c:{SG:'Only registered business trusts (MAS)',US:'No general registry',AU:'No',UK:'Yes — TRS (most express trusts)',HK:'No general register',NZ:'No registry; IRD disclosure regimes'}},
+    {f:'Government ID number', c:{
+      SG:{like:'rare',  t:'Only registered business trusts get a UEN. Private/family trusts: usually none.'},
+      US:{like:'maybe', t:'Irrevocable / income-earning trusts must obtain an EIN. Revocable living trusts use the grantor\u2019s SSN — no separate ID.'},
+      AU:{like:'maybe', t:'A TFN once it earns income / lodges a return (most active trusts); an ABN only if it trades. A dormant trust may have none.'},
+      UK:{like:'definite', t:'Almost always — a TRS reference: UTR if taxable, URN if not. Most express trusts must register.'},
+      HK:{like:'rare',  t:'A BRN only if it carries on business. A private family trust usually has none.'},
+      NZ:{like:'maybe', t:'An IRD number if active / income-earning; non-active trusts can file an IR633 and have none.'}}},
+    {f:'Beneficial-ownership disclosure', c:{SG:'Via trustee duties',US:'Limited',AU:'Limited',UK:'TRS (legitimate-interest access)',HK:'Indirect — via owned companies\u2019 SCR',NZ:'IRD reporting; not public'}},
+    {f:'Ongoing regulator filings', c:{SG:'None for private trusts (tax only)',US:'None (tax only)',AU:'None (tax only)',UK:'TRS updates within 90 days',HK:'None for private trusts (tax only)',NZ:'IRD annual reporting for income trusts'}},
+    {f:'Governing law', c:{SG:'Trustees Act',US:'State trust law',AU:'State Trustee Acts',UK:'Trustee Act 1925 & 2000',HK:'Trustee Ordinance (Cap. 29)',NZ:'Trusts Act 2019'}},
+  ];
+
+  const DETAILS = {
+    SG:{company:'Private company limited by shares under ACRA. A single UEN doubles as its registry number and its tax identity.',trust:'Family trusts aren\u2019t registered; only registered business trusts (under MAS) receive a UEN.',chips:['UEN']},
+    US:{company:'Incorporated at state level with a Secretary of State; the IRS issues a federal EIN. No single national identifier.',trust:'No general registry. A taxable trust takes its own EIN; a living trust may use the grantor\u2019s SSN.',chips:['State file no.','EIN']},
+    AU:{company:'Registered nationally with ASIC. Carries a 9-digit ACN, plus an 11-digit ABN built from it.',trust:'Not centrally registered; gets an ABN and a TFN where it carries on an enterprise.',chips:['ACN','ABN','TFN']},
+    UK:{company:'Companies House issues an 8-character CRN; HMRC issues a tax UTR. The PSC register is public.',trust:'Most express trusts must register on HMRC\u2019s Trust Registration Service and take a UTR or URN.',chips:['CRN','UTR']},
+    HK:{company:'A Companies Registry CRN plus an IRD business number that became the Unique Business Identifier in 2023.',trust:'No general trust register, by design. A trust gets a BRN only if it actually carries on business.',chips:['BRN / UBI','CRN']},
+    NZ:{company:'The Companies Office issues a company number and an NZBN; an IRD number covers tax. No ownership register yet.',trust:'No trust registry, but Inland Revenue runs detailed disclosure for both domestic and foreign trusts.',chips:['NZBN','IRD no.']},
+  };
+
+  // ---- data-capture field groups ----
+  const R = {core:'<span class="req core">Core</span>', cond:'<span class="req cond">Conditional</span>', opt:'<span class="req opt">Optional</span>'};
+  const GROUPS = [
+    {id:'g-identity', title:'Identity & classification', fields:[
+      ['Trust name', R.core, 'Display label only — <b>not unique, not a legal identifier</b>'],
+      ['Category', R.core, 'Personal | Business <span class="opts">scope flag</span>'],
+      ['Structure / type', R.core, 'discretionary | fixed | unit | bare | purpose | charitable — <b>one axis</b> (absorbs "fixed vs discretionary" and "bare")'],
+      ['Creation mode', R.core, 'living (inter vivos) | testamentary — <b>a "will" trust is testamentary</b>'],
+      ['Revocability', R.core, 'revocable | irrevocable'],
+      ['Status', R.core, 'active | <b>non-active / dormant</b> | in administration | terminated'],
+    ]},
+    {id:'g-jurisdiction', title:'Jurisdiction & governing law', note:'Was missing from the draft — it drives TRS / IRD applicability and which identifiers are valid.', fields:[
+      ['Governing law (proper law)', R.core, 'Distinct from where the trustee or assets sit'],
+      ['Governing-law subdivision', R.opt, 'US / AU state, where relevant'],
+      ['Tax residence', R.cond, 'For cross-border reporting'],
+      ['CRS / FATCA classification', R.cond, 'e.g. passive NFE, trustee-documented trust'],
+    ]},
+    {id:'g-dates', title:'Lifecycle dates', fields:[
+      ['Settlement / establishment date', R.core, 'Date the deed was executed'],
+      ['Vesting / perpetuity date', R.opt, 'End of the trust period'],
+      ['Termination date', R.cond, 'When wound up'],
+      ['Next review date', R.opt, 'Internal diary'],
+    ]},
+    {id:'g-parties', title:'Parties', note:'One row per party; a trust has many. At least one trustee should be required to save.', fields:[
+      ['Role', R.core, 'settlor | trustee | beneficiary | <b>protector</b> | <b>appointor</b> | guardian'],
+      ['Party kind', R.core, 'person | entity — <b>corporate trustee links to the company record</b>'],
+      ['Full legal name', R.core, ''],
+      ['DOB / incorporation date', R.cond, ''],
+      ['Nationality / place of incorporation', R.cond, ''],
+      ['Tax residence', R.cond, 'Needed for CRS and NZ disclosure'],
+      ['ID document / number', R.cond, 'Passport, national ID, or company number'],
+      ['Beneficiary: named vs class', R.cond, 'Support a described class, not just named individuals'],
+      ['Beneficiary: interest type', R.cond, 'fixed share | class | contingent | default'],
+      ['Appointment / cessation dates', R.cond, 'Who held the role and when'],
+    ]},
+    {id:'g-ids', title:'Identifiers & registrations', note:'Optional, repeatable — a trust may have zero, one, or several. None required at creation.', fields:[
+      ['Identifier type', R.cond, 'UTR | URN | TRS ref | EIN | TFN | ABN | IRD | BRN | UEN | internal | other'],
+      ['Value', R.cond, 'The number itself'],
+      ['Jurisdiction', R.cond, 'Which country it belongs to'],
+      ['Issuing authority', R.opt, 'HMRC / IRS / ATO / IRD / ACRA / MAS'],
+      ['Issue / renewal date', R.opt, ''],
+    ]},
+    {id:'g-tax', title:'Tax, banking & filing', fields:[
+      ['Bank account details', R.cond, 'Account(s) held by the trustee for the trust'],
+      ['Tax return / form type', R.cond, 'Jurisdiction-specific: UK SA900 · US 1041 · AU trust return · NZ IR6 · SG Form T'],
+      ['Tax due date(s)', R.cond, 'Filing / payment deadlines'],
+      ['Tax agent', R.opt, 'Who files'],
+      ['Activity statement (BAS)', R.cond, '<b>AU only</b>, and only if the trust has an ABN / GST registration'],
+      ['GST / VAT registration', R.cond, 'If trading above threshold'],
+    ]},
+    {id:'g-reg', title:'Registration & disclosure obligations', note:'Kept separate from tax due dates.', fields:[
+      ['Applicable regime', R.cond, 'UK TRS · NZ domestic disclosure · NZ foreign-trust · CRS / FATCA'],
+      ['Registration / next-update deadline', R.cond, 'e.g. UK TRS: register and update within 90 days'],
+      ['Status', R.opt, 'up to date | due | overdue | not applicable'],
+    ]},
+    {id:'g-aml', title:'AML / KYC / beneficial ownership', note:'Per party, plus a trust-level rollup.', fields:[
+      ['Is beneficial owner', R.core, 'Per party (settlor, trustee, protector, controlling beneficiaries)'],
+      ['KYC / CDD status + method + date', R.cond, 'Per party'],
+      ['Source of funds / source of wealth', R.cond, 'For settlors / UBOs'],
+      ['PEP flag', R.core, 'Per party'],
+      ['Sanctions screening result + date', R.cond, 'Per party'],
+      ['Risk rating + last review date', R.core, 'Trust-level'],
+    ]},
+    {id:'g-docs', title:'Documents', fields:[
+      ['Trust deed (master instrument)', R.core, 'The founding document — currently missing from the draft'],
+      ['Deeds of variation / appointment / retirement', R.cond, ''],
+      ['Letter of wishes', R.opt, ''],
+      ['Trustee resolutions / minutes', R.opt, ''],
+    ]},
+    {id:'g-meta', title:'Contacts & practice-management metadata', fields:[
+      ['Primary contact (address, mobile, email)', R.core, ''],
+      ['Internal team / relevant members', R.core, 'Responsible fee earner, relationship manager'],
+      ['Client team roles', R.opt, ''],
+      ['Group / client group', R.opt, 'Link to a wider client group'],
+      ['Audit metadata (created / updated / by)', R.core, ''],
+    ]},
+  ];
+
+  function cellHTML(v, flag){
+    if(typeof v === 'string') return flag === 'no' ? '<span class="like rare" style="background:var(--ink-faint)">No</span>' : v;
+    if(v && v.like) return '<span class="like '+v.like+'">'+({definite:'Definite',maybe:'Maybe',rare:'Rarely'}[v.like])+'</span><span class="idnote">'+v.t+'</span>';
+    if(v && v.pill) return '<span class="pill">'+v.pill+'</span>';
+    if(v && v.public) return v.t+' <span class="note-public">(public)</span>';
+    if(v && v.t) return v.t;
+    return '';
+  }
+
+  function renderMatrix(type){
+    const rows = type === 'trusts' ? TRUSTS : COMPANIES;
+    let h = '<tr><th class="rowhead">Feature</th>';
+    J.forEach(j=>{h += '<th><span class="jcode">'+j.code+'</span><span class="jname">'+j.name+'</span><span class="jform">'+j.form+(type==='trusts'?' · trust':'')+'</span></th>';});
+    h += '</tr>';
+    document.getElementById('matrix-head').innerHTML = h;
+
+    let b = '';
+    rows.forEach(r=>{
+      const cls = (r.master?'master ':'')+(type==='trusts'?'is-trust':'');
+      b += '<tr class="'+cls.trim()+'"><td class="rowhead">'+r.f+'</td>';
+      J.forEach(j=>{ b += '<td>'+cellHTML(r.c[j.code], r.flag)+'</td>'; });
+      b += '</tr>';
+    });
+    document.getElementById('matrix-body').innerHTML = b;
+
+    document.documentElement.style.setProperty('--accent', type==='trusts'?'var(--brass)':'var(--petrol)');
+    document.documentElement.style.setProperty('--accent-deep', type==='trusts'?'#7c531a':'var(--petrol-deep)');
+    document.getElementById('matrix-title').textContent = type==='trusts'?'How trusts compare':'How companies compare';
+    document.getElementById('matrix-sub').textContent = type==='trusts'
+      ? 'A private trust is the same beast everywhere — the differences are registration, disclosure, and whether it ends up with an ID at all.'
+      : 'Identification and regulation for the standard private limited company in each place.';
+
+    const note = document.getElementById('matrix-note');
+    if(type==='trusts'){
+      note.style.display = 'block';
+      note.innerHTML = 'On the <b>Government ID number</b> row: '
+        + '<span class="key"><span class="sw" style="background:var(--green)"></span><b>Definite</b> — will essentially always have one</span>'
+        + '<span class="key"><span class="sw" style="background:var(--brass)"></span><b>Maybe</b> — depends on trust type / activity</span>'
+        + '<span class="key"><span class="sw" style="background:var(--ink-faint)"></span><b>Rarely</b> — only special cases</span>';
+    } else { note.style.display = 'none'; }
+
+    document.getElementById('btn-companies').setAttribute('aria-pressed', String(type!=='trusts'));
+    document.getElementById('btn-trusts').setAttribute('aria-pressed', String(type==='trusts'));
+  }
+
+  function renderDossier(){
+    document.getElementById('dossier-grid').innerHTML = J.map(j=>{
+      const d = DETAILS[j.code];
+      const chips = d.chips.map(c=>'<span class="chip">'+c+'</span>').join('');
+      return '<article class="jcard"><div class="head"><span class="code">'+j.code+'</span><span class="nm">'+j.name+'</span><span class="fm">'+j.form+'</span></div>'
+        + '<div class="jblock company"><span class="lab">Company</span><p>'+d.company+'</p></div>'
+        + '<div class="jblock trust"><span class="lab">Trust</span><p>'+d.trust+'</p></div>'
+        + '<div class="chips">'+chips+'</div></article>';
+    }).join('');
+  }
+
+  function renderCapture(){
+    document.getElementById('capnav').innerHTML = GROUPS.map((g,i)=>'<a href="#'+g.id+'">'+(i+1)+'. '+g.title+'</a>').join('');
+    document.getElementById('capture-groups').innerHTML = GROUPS.map((g,i)=>{
+      const note = g.note ? '<p class="gnote">'+g.note+'</p>' : '';
+      const rows = g.fields.map(f=>'<tr><td class="fld">'+f[0]+'</td><td class="rq">'+f[1]+'</td><td>'+(f[2]||'')+'</td></tr>').join('');
+      return '<section class="fieldgroup" id="'+g.id+'"><h3><span class="num">'+(i+1)+'</span><span class="gt">'+g.title+'</span></h3>'+note
+        + '<table class="ftable"><thead><tr><th>Field</th><th>Required</th><th>Notes</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
+    }).join('');
+  }
+
+  document.getElementById('btn-companies').addEventListener('click', ()=>renderMatrix('companies'));
+  document.getElementById('btn-trusts').addEventListener('click', ()=>renderMatrix('trusts'));
+
+  renderMatrix('companies');
+  renderDossier();
+  renderCapture();
+</script>
+</body>
+</html>
