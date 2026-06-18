@@ -17,7 +17,7 @@
     --green:#2F7A55;
     --accent:var(--petrol); --accent-deep:var(--petrol-deep);
     --shadow:0 1px 0 rgba(22,40,42,.04), 0 18px 40px -28px rgba(22,40,42,.35);
-    --maxw:1080px;
+    --maxw:1120px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -41,10 +41,9 @@
   .hero{padding:56px 0 26px}
   .hero h1{font-size:clamp(38px,7vw,76px);max-width:14ch}
   .hero h1 em{font-style:italic;color:var(--accent-deep)}
-  .standfirst{margin-top:22px;max-width:62ch;font-size:18px;color:var(--ink-soft)}
+  .standfirst{margin-top:22px;max-width:64ch;font-size:18px;color:var(--ink-soft)}
   .standfirst b{color:var(--ink);font-weight:600}
 
-  /* in-page nav */
   .pagenav{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
   .pagenav a{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:7px 13px;transition:all .15s}
   .pagenav a:hover{border-color:var(--ink);color:var(--ink)}
@@ -72,14 +71,14 @@
 
   .scroll-hint{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 8px;display:none}
   .matrix-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper-2);box-shadow:var(--shadow)}
-  table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:920px}
   thead th{position:sticky;top:0;background:var(--paper-2);text-align:left;vertical-align:bottom;padding:18px 16px 14px;border-bottom:2px solid var(--ink)}
   thead th .jcode{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--accent-deep)}
   thead th .jname{display:block;font-family:"Spectral",serif;font-size:18px;font-weight:600;margin-top:3px}
   thead th .jform{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-faint);letter-spacing:.06em;margin-top:2px;text-transform:uppercase}
-  th.rowhead, td.rowhead{position:sticky;left:0;z-index:2;background:var(--paper-2);text-align:left;font-family:"Inter",sans-serif;font-weight:600;font-size:13px;color:var(--ink);min-width:172px;max-width:172px;border-right:1px solid var(--line)}
+  th.rowhead, td.rowhead{position:sticky;left:0;z-index:2;background:var(--paper-2);text-align:left;font-family:"Inter",sans-serif;font-weight:600;font-size:13px;color:var(--ink);min-width:168px;max-width:168px;border-right:1px solid var(--line)}
   thead th.rowhead{z-index:3;border-bottom:2px solid var(--ink)}
-  tbody td{padding:14px 16px;font-size:13.5px;color:var(--ink-soft);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.45;min-width:150px}
+  tbody td{padding:14px 16px;font-size:13.5px;color:var(--ink-soft);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.45;min-width:148px}
   tbody td.rowhead{padding:14px 16px}
   tbody tr:last-child td{border-bottom:0}
   tbody tr:hover td{background:rgba(14,93,90,.05)}
@@ -90,7 +89,6 @@
   .pill{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
   .note-public{color:var(--petrol-deep);font-weight:600}
 
-  /* likelihood badges for Government ID row */
   .like{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:2px 6px;color:#fff;margin-bottom:5px}
   .like.definite{background:var(--green)}
   .like.maybe{background:var(--brass)}
@@ -115,7 +113,6 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
   .chip{font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--ink);color:var(--paper);border-radius:6px;padding:3px 8px}
 
-  /* ---------- DATA CAPTURE ---------- */
   .capture-intro{background:var(--paper-2);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:12px;padding:20px 24px;margin-bottom:26px}
   .capture-intro p{margin:0;font-size:14.5px;color:var(--ink-soft)}
   .capture-intro p+p{margin-top:10px}
@@ -186,9 +183,9 @@
 
   <!-- HERO -->
   <header class="hero">
-    <p class="eyebrow">Companies vs Trusts · six jurisdictions</p>
+    <p class="eyebrow">Companies vs Trusts · seven jurisdictions</p>
     <h1>One is a <em>person</em>. The other is a <em>relationship</em>.</h1>
-    <p class="standfirst">Nearly every difference in how a vehicle is named, numbered, and regulated traces back to one question: <b>is it a legal person in its own right?</b> This page compares companies and trusts across Singapore, the US, Australia, the UK, Hong Kong, and New Zealand — and sets out a <b>proposed set of data-capture fields for trusts</b> for your review.</p>
+    <p class="standfirst">Nearly every difference in how a vehicle is named, numbered, and regulated traces back to one question: <b>is it a legal person in its own right?</b> This page compares companies and trusts across Singapore, the US, Australia, the UK, Hong Kong, New Zealand, and Canada — and sets out a <b>proposed set of data-capture fields for trusts</b> for your review.</p>
     <nav class="pagenav">
       <a href="#matrix">Comparison</a>
       <a href="#dossier">Jurisdiction dossier</a>
@@ -240,7 +237,7 @@
     </div>
 
     <div class="capture-intro">
-      <p>This is a <b>common capture surface</b> for trusts across all six jurisdictions. A trust is the same relationship everywhere; what varies is the identification and disclosure layer — so identifiers are an <b>optional, repeatable</b> field with <b>none required at creation</b>, not a single "registration number."</p>
+      <p>This is a <b>common capture surface</b> for trusts across all seven jurisdictions. A trust is the same relationship everywhere; what varies is the identification and disclosure layer — so identifiers are an <b>optional, repeatable</b> field with <b>none required at creation</b>, not a single "registration number."</p>
       <p><b>We'd value your view on:</b> any field that is missing, any we should drop, and where your jurisdiction would make a field mandatory rather than optional.</p>
     </div>
 
@@ -255,9 +252,10 @@
 
     <div class="callout">
       <h4>Scope &amp; jurisdiction notes</h4>
-      <p><b>Business trusts:</b> the Singapore <b>registered business trust</b> (Business Trusts Act, MAS-registered, unitholders, company-like) is out of scope. But ordinary <b>trading trusts and unit trusts are common privately in Australia and New Zealand</b> and stay in scope — the Personal/Business flag shouldn't quietly exclude them.</p>
-      <p><b>UK TRS:</b> covers <b>most</b> express trusts (not literally all — some will trusts in their first two years and various pension/charitable/statutory trusts are excluded). The register is <b>not public</b>, but is accessible to <b>HMRC, law enforcement, and legitimate-interest requesters</b>.</p>
-      <p>Which fields are legally <b>mandatory</b> varies by jurisdiction and is changing fast (UK TRS, NZ IRD disclosure, beneficial-ownership reform). Treat this as the capture list; layer jurisdiction-specific required-field rules on top. Information current as of June 2026; not legal advice.</p>
+      <p><b>Business trusts:</b> the Singapore <b>registered business trust</b> (Business Trusts Act, MAS-registered, unitholders, company-like) is out of scope. But ordinary <b>trading trusts and unit trusts are common privately in Australia, New Zealand and Canada</b> and stay in scope — the Personal/Business flag shouldn't quietly exclude them.</p>
+      <p><b>UK TRS:</b> covers <b>most</b> express trusts (not literally all). The register is <b>not public</b>, but is accessible to <b>HMRC, law enforcement, and legitimate-interest requesters</b>.</p>
+      <p><b>Canada:</b> no public trust register, but most express trusts must file an annual <b>T3 return with a Schedule 15</b> disclosing settlor, trustees and beneficiaries to the CRA. <b>Bare trusts</b> become reportable for tax years ending on or after 31 Dec 2026 (Bill C-15). Québec trusts (<i>fiducies</i>) are governed by civil law and treated differently.</p>
+      <p>Which fields are legally <b>mandatory</b> varies by jurisdiction and is changing fast (UK TRS, NZ / Canada disclosure, beneficial-ownership reform). Treat this as the capture list; layer jurisdiction-specific required-field rules on top. Information current as of June 2026; not legal advice.</p>
     </div>
   </section>
 
@@ -269,11 +267,11 @@
       <div class="ptwo">
         <div>
           <div class="ttl">Companies — same idea, different plumbing</div>
-          <p>Every jurisdiction lands in the same conceptual place: a separate legal person with a unique name, a registry number, and a tax number. The variation is mechanical — <b>how many numbers, who issues them, and whether one identifier unifies them.</b> Singapore (UEN), Hong Kong (UBI) and New Zealand (NZBN) lead with a single cross-government number; the US and UK still split registry and tax IDs.</p>
+          <p>Every jurisdiction lands in the same conceptual place: a separate legal person with a unique name, a registry number, and a tax number. The variation is mechanical — <b>how many numbers, who issues them, and whether one identifier unifies them.</b> Singapore (UEN), Hong Kong (UBI), New Zealand (NZBN) and Canada (the CRA Business Number) lead with a single cross-government number; the US and UK still split registry and tax IDs.</p>
         </div>
         <div>
           <div class="ttl">Trusts — how visible to the state?</div>
-          <p>The real divide is transparency. <b>The UK sits at one end</b> with mandatory registration of the trusts themselves; New Zealand reaches similar visibility through tax disclosure rather than a registry. <b>Hong Kong and the US</b> — and private trusts in Singapore and Australia — sit at the private end, with no general trust register, surfacing mainly through tax and the rules of any companies they own.</p>
+          <p>The real divide is transparency. <b>The UK sits at one end</b> with mandatory registration of the trusts themselves; <b>New Zealand and Canada</b> reach similar visibility through tax disclosure (NZ's IRD reporting, Canada's T3 / Schedule 15) rather than a public registry. <b>Hong Kong and the US</b> — and private trusts in Singapore and Australia — sit at the private end, with no general trust register, surfacing mainly through tax and the rules of any companies they own.</p>
         </div>
       </div>
     </div>
@@ -281,7 +279,7 @@
 
   <footer>
     <p class="stamp">End of record · draft for portfolio-company review</p>
-    <p class="disc">General information, current as of June 2026, and not legal or tax advice — beneficial-ownership, identity-verification and trust-disclosure regimes are changing quickly in several of these jurisdictions. The "company" rows reflect the standard private company limited by shares; rules differ for public, listed, guarantee, and other structures. The data-capture fields are a proposal for discussion, not a compliance specification.</p>
+    <p class="disc">General information, current as of June 2026, and not legal or tax advice — beneficial-ownership, identity-verification and trust-disclosure regimes are changing quickly in several of these jurisdictions (notably the UK, New Zealand and Canada). The "company" rows reflect the standard private company limited by shares; rules differ for public, listed, guarantee, and other structures. The data-capture fields are a proposal for discussion, not a compliance specification.</p>
   </footer>
 </div>
 
@@ -293,35 +291,37 @@
     {code:'UK', name:'United Kingdom', form:'Ltd'},
     {code:'HK', name:'Hong Kong',      form:'Ltd'},
     {code:'NZ', name:'New Zealand',    form:'Ltd'},
+    {code:'CA', name:'Canada',         form:'Ltd / Inc.'},
   ];
 
   const COMPANIES = [
-    {f:'Legal status', master:true, c:{SG:'Separate legal person',US:'Separate legal person',AU:'Separate legal person',UK:'Separate legal person',HK:'Separate legal person',NZ:'Separate legal person'}},
-    {f:'Registry / regulator', c:{SG:'ACRA',US:'Secretary of State (per state)',AU:'ASIC',UK:'Companies House',HK:'Companies Registry',NZ:'Companies Office (MBIE)'}},
-    {f:'Governing law', c:{SG:'Companies Act 1967',US:'State corporation statute',AU:'Corporations Act 2001',UK:'Companies Act 2006',HK:'Companies Ordinance (Cap. 622)',NZ:'Companies Act 1993'}},
-    {f:'Unique name required', c:{SG:'Yes — ACRA-approved',US:'Yes + corporate designator',AU:'Yes (or use the ACN)',UK:'Yes — ends "Ltd"',HK:'Yes — ends "Limited"/有限公司',NZ:'Yes — ends "Ltd"'}},
-    {f:'Registry ID number', c:{SG:{pill:'UEN'},US:'State file number',AU:{pill:'ACN'},UK:{pill:'CRN'},HK:{pill:'CRN'},NZ:'Company number (13-digit)'}},
-    {f:'Tax ID number', c:{SG:'UEN (dual-purpose)',US:{pill:'EIN'},AU:'ABN + TFN',UK:'UTR + VAT no.',HK:{pill:'BRN'},NZ:'IRD number'}},
-    {f:'Single cross-gov identifier', c:{SG:{pill:'UEN'},US:'None (state vs federal)',AU:{pill:'ABN'},UK:'None (CRN vs UTR)',HK:'UBI = BRN (since 2023)',NZ:{pill:'NZBN'}}},
-    {f:'Beneficial-ownership regime', c:{SG:'Register of controllers (RORC)',US:'Paused for domestic entities',AU:'Reforms ongoing',UK:{public:true,t:'PSC register'},HK:'Significant Controllers Register (private)',NZ:'None yet — reforms in progress'}},
-    {f:'Identity verification', c:{SG:'ACRA director checks',US:'Varies by state',AU:'Director ID (via ABRS)',UK:'Mandatory under ECCTA (by Nov 2026)',HK:'KYC via licensed TCSP',NZ:'No formal regime'}},
-    {f:'Ongoing filings', c:{SG:'Annual return + financials',US:'State annual report / franchise tax',AU:'Annual review + solvency',UK:'Confirmation statement + accounts',HK:'Annual return + BR renewal',NZ:'Annual return'}},
+    {f:'Legal status', master:true, c:{SG:'Separate legal person',US:'Separate legal person',AU:'Separate legal person',UK:'Separate legal person',HK:'Separate legal person',NZ:'Separate legal person',CA:'Separate legal person'}},
+    {f:'Registry / regulator', c:{SG:'ACRA',US:'Secretary of State (per state)',AU:'ASIC',UK:'Companies House',HK:'Companies Registry',NZ:'Companies Office (MBIE)',CA:'Corporations Canada / provincial registrars'}},
+    {f:'Governing law', c:{SG:'Companies Act 1967',US:'State corporation statute',AU:'Corporations Act 2001',UK:'Companies Act 2006',HK:'Companies Ordinance (Cap. 622)',NZ:'Companies Act 1993',CA:'CBCA (federal) + provincial Acts'}},
+    {f:'Unique name required', c:{SG:'Yes — ACRA-approved',US:'Yes + corporate designator',AU:'Yes (or use the ACN)',UK:'Yes — ends "Ltd"',HK:'Yes — ends "Limited"/有限公司',NZ:'Yes — ends "Ltd"',CA:'Yes — NUANS report (or a number)'}},
+    {f:'Registry ID number', c:{SG:{pill:'UEN'},US:'State file number',AU:{pill:'ACN'},UK:{pill:'CRN'},HK:{pill:'CRN'},NZ:'Company number (13-digit)',CA:'Corporation number'}},
+    {f:'Tax ID number', c:{SG:'UEN (dual-purpose)',US:{pill:'EIN'},AU:'ABN + TFN',UK:'UTR + VAT no.',HK:{pill:'BRN'},NZ:'IRD number',CA:'Business Number (BN)'}},
+    {f:'Single cross-gov identifier', c:{SG:{pill:'UEN'},US:'None (state vs federal)',AU:{pill:'ABN'},UK:'None (CRN vs UTR)',HK:'UBI = BRN (since 2023)',NZ:{pill:'NZBN'},CA:{pill:'BN'}}},
+    {f:'Beneficial-ownership regime', c:{SG:'Register of controllers (RORC)',US:'Paused for domestic entities',AU:'Reforms ongoing',UK:{public:true,t:'PSC register'},HK:'Significant Controllers Register (private)',NZ:'None yet — reforms in progress',CA:'ISC register — federal (partly public)'}},
+    {f:'Identity verification', c:{SG:'ACRA director checks',US:'Varies by state',AU:'Director ID (via ABRS)',UK:'Mandatory under ECCTA (by Nov 2026)',HK:'KYC via licensed TCSP',NZ:'No formal regime',CA:'No IDV regime; CBCA resident-director rule'}},
+    {f:'Ongoing filings', c:{SG:'Annual return + financials',US:'State annual report / franchise tax',AU:'Annual review + solvency',UK:'Confirmation statement + accounts',HK:'Annual return + BR renewal',NZ:'Annual return',CA:'Annual return + ISC filing'}},
   ];
 
   const TRUSTS = [
-    {f:'Legal status', master:true, c:{SG:'Not a legal person',US:'Not a legal person',AU:'Not a legal person',UK:'Not a legal person',HK:'Not a legal person',NZ:'Not a legal person'}},
-    {f:'Unique legal name', c:{SG:'No',US:'No',AU:'No',UK:'No',HK:'No',NZ:'No'}, flag:'no'},
-    {f:'Central registration of the trust', c:{SG:'Only registered business trusts (MAS)',US:'No general registry',AU:'No',UK:'Yes — TRS (most express trusts)',HK:'No general register',NZ:'No registry; IRD disclosure regimes'}},
+    {f:'Legal status', master:true, c:{SG:'Not a legal person',US:'Not a legal person',AU:'Not a legal person',UK:'Not a legal person',HK:'Not a legal person',NZ:'Not a legal person',CA:'Not a legal person'}},
+    {f:'Unique legal name', c:{SG:'No',US:'No',AU:'No',UK:'No',HK:'No',NZ:'No',CA:'No'}, flag:'no'},
+    {f:'Central registration of the trust', c:{SG:'Only registered business trusts (MAS)',US:'No general registry',AU:'No',UK:'Yes — TRS (most express trusts)',HK:'No general register',NZ:'No registry; IRD disclosure regimes',CA:'No public register; CRA T3 + Schedule 15'}},
     {f:'Government ID number', c:{
       SG:{like:'rare',  t:'Only registered business trusts get a UEN. Private/family trusts: usually none.'},
       US:{like:'maybe', t:'Irrevocable / income-earning trusts must obtain an EIN. Revocable living trusts use the grantor\u2019s SSN — no separate ID.'},
       AU:{like:'maybe', t:'A TFN once it earns income / lodges a return (most active trusts); an ABN only if it trades. A dormant trust may have none.'},
       UK:{like:'definite', t:'Almost always — a TRS reference: UTR if taxable, URN if not. Most express trusts must register.'},
       HK:{like:'rare',  t:'A BRN only if it carries on business. A private family trust usually has none.'},
-      NZ:{like:'maybe', t:'An IRD number if active / income-earning; non-active trusts can file an IR633 and have none.'}}},
-    {f:'Beneficial-ownership disclosure', c:{SG:'Via trustee duties',US:'Limited',AU:'Limited',UK:'TRS (legitimate-interest access)',HK:'Indirect — via owned companies\u2019 SCR',NZ:'IRD reporting; not public'}},
-    {f:'Ongoing regulator filings', c:{SG:'None for private trusts (tax only)',US:'None (tax only)',AU:'None (tax only)',UK:'TRS updates within 90 days',HK:'None for private trusts (tax only)',NZ:'IRD annual reporting for income trusts'}},
-    {f:'Governing law', c:{SG:'Trustees Act',US:'State trust law',AU:'State Trustee Acts',UK:'Trustee Act 1925 & 2000',HK:'Trustee Ordinance (Cap. 29)',NZ:'Trusts Act 2019'}},
+      NZ:{like:'maybe', t:'An IRD number if active / income-earning; non-active trusts can file an IR633 and have none.'},
+      CA:{like:'maybe', t:'A CRA Trust Account Number once it must file a T3 — now required annually for most express trusts. Small / dormant / listed trusts may have none.'}}},
+    {f:'Beneficial-ownership disclosure', c:{SG:'Via trustee duties',US:'Limited',AU:'Limited',UK:'TRS (legitimate-interest access)',HK:'Indirect — via owned companies\u2019 SCR',NZ:'IRD reporting; not public',CA:'Schedule 15 to CRA; not public'}},
+    {f:'Ongoing regulator filings', c:{SG:'None for private trusts (tax only)',US:'None (tax only)',AU:'None (tax only)',UK:'TRS updates within 90 days',HK:'None for private trusts (tax only)',NZ:'IRD annual reporting for income trusts',CA:'Annual T3 + Schedule 15 (if required to file)'}},
+    {f:'Governing law', c:{SG:'Trustees Act',US:'State trust law',AU:'State Trustee Acts',UK:'Trustee Act 1925 & 2000',HK:'Trustee Ordinance (Cap. 29)',NZ:'Trusts Act 2019',CA:'Provincial Trustee Acts; QC Civil Code (fiducie)'}},
   ];
 
   const DETAILS = {
@@ -331,9 +331,9 @@
     UK:{company:'Companies House issues an 8-character CRN; HMRC issues a tax UTR. The PSC register is public.',trust:'Most express trusts must register on HMRC\u2019s Trust Registration Service and take a UTR or URN.',chips:['CRN','UTR']},
     HK:{company:'A Companies Registry CRN plus an IRD business number that became the Unique Business Identifier in 2023.',trust:'No general trust register, by design. A trust gets a BRN only if it actually carries on business.',chips:['BRN / UBI','CRN']},
     NZ:{company:'The Companies Office issues a company number and an NZBN; an IRD number covers tax. No ownership register yet.',trust:'No trust registry, but Inland Revenue runs detailed disclosure for both domestic and foreign trusts.',chips:['NZBN','IRD no.']},
+    CA:{company:'Incorporated federally (CBCA, Corporations Canada) or provincially. A CRA Business Number is the cross-government identifier, and federal ISC ownership data is partly public.',trust:'No public trust register, but most express trusts must file an annual T3 with a Schedule 15 disclosing settlor, trustees and beneficiaries to the CRA.',chips:['BN','Corp. no.','Trust acct. no.']},
   };
 
-  // ---- data-capture field groups ----
   const R = {core:'<span class="req core">Core</span>', cond:'<span class="req cond">Conditional</span>', opt:'<span class="req opt">Optional</span>'};
   const GROUPS = [
     {id:'g-identity', title:'Identity & classification', fields:[
@@ -344,9 +344,9 @@
       ['Revocability', R.core, 'revocable | irrevocable'],
       ['Status', R.core, 'active | <b>non-active / dormant</b> | in administration | terminated'],
     ]},
-    {id:'g-jurisdiction', title:'Jurisdiction & governing law', note:'Was missing from the draft — it drives TRS / IRD applicability and which identifiers are valid.', fields:[
+    {id:'g-jurisdiction', title:'Jurisdiction & governing law', note:'Was missing from the draft — it drives TRS / IRD / CRA applicability and which identifiers are valid.', fields:[
       ['Governing law (proper law)', R.core, 'Distinct from where the trustee or assets sit'],
-      ['Governing-law subdivision', R.opt, 'US / AU state, where relevant'],
+      ['Governing-law subdivision', R.opt, 'US / AU / Canadian state or province, where relevant'],
       ['Tax residence', R.cond, 'For cross-border reporting'],
       ['CRS / FATCA classification', R.cond, 'e.g. passive NFE, trustee-documented trust'],
     ]},
@@ -362,30 +362,30 @@
       ['Full legal name', R.core, ''],
       ['DOB / incorporation date', R.cond, ''],
       ['Nationality / place of incorporation', R.cond, ''],
-      ['Tax residence', R.cond, 'Needed for CRS and NZ disclosure'],
+      ['Tax residence', R.cond, 'Needed for CRS, and NZ / Canada disclosure'],
       ['ID document / number', R.cond, 'Passport, national ID, or company number'],
       ['Beneficiary: named vs class', R.cond, 'Support a described class, not just named individuals'],
       ['Beneficiary: interest type', R.cond, 'fixed share | class | contingent | default'],
       ['Appointment / cessation dates', R.cond, 'Who held the role and when'],
     ]},
     {id:'g-ids', title:'Identifiers & registrations', note:'Optional, repeatable — a trust may have zero, one, or several. None required at creation.', fields:[
-      ['Identifier type', R.cond, 'UTR | URN | TRS ref | EIN | TFN | ABN | IRD | BRN | UEN | internal | other'],
+      ['Identifier type', R.cond, 'UTR | URN | TRS ref | EIN | TFN | ABN | IRD | BRN | UEN | BN | CA trust acct | internal | other'],
       ['Value', R.cond, 'The number itself'],
       ['Jurisdiction', R.cond, 'Which country it belongs to'],
-      ['Issuing authority', R.opt, 'HMRC / IRS / ATO / IRD / ACRA / MAS'],
+      ['Issuing authority', R.opt, 'HMRC / IRS / ATO / IRD / CRA / ACRA / MAS'],
       ['Issue / renewal date', R.opt, ''],
     ]},
     {id:'g-tax', title:'Tax, banking & filing', fields:[
       ['Bank account details', R.cond, 'Account(s) held by the trustee for the trust'],
-      ['Tax return / form type', R.cond, 'Jurisdiction-specific: UK SA900 · US 1041 · AU trust return · NZ IR6 · SG Form T'],
+      ['Tax return / form type', R.cond, 'Jurisdiction-specific: UK SA900 · US 1041 · AU trust return · NZ IR6 · SG Form T · CA T3 + Schedule 15'],
       ['Tax due date(s)', R.cond, 'Filing / payment deadlines'],
       ['Tax agent', R.opt, 'Who files'],
       ['Activity statement (BAS)', R.cond, '<b>AU only</b>, and only if the trust has an ABN / GST registration'],
       ['GST / VAT registration', R.cond, 'If trading above threshold'],
     ]},
     {id:'g-reg', title:'Registration & disclosure obligations', note:'Kept separate from tax due dates.', fields:[
-      ['Applicable regime', R.cond, 'UK TRS · NZ domestic disclosure · NZ foreign-trust · CRS / FATCA'],
-      ['Registration / next-update deadline', R.cond, 'e.g. UK TRS: register and update within 90 days'],
+      ['Applicable regime', R.cond, 'UK TRS · NZ domestic disclosure · NZ foreign-trust · CA T3 / Schedule 15 · CRS / FATCA'],
+      ['Registration / next-update deadline', R.cond, 'e.g. UK TRS within 90 days; CA T3 within 90 days of year-end'],
       ['Status', R.opt, 'up to date | due | overdue | not applicable'],
     ]},
     {id:'g-aml', title:'AML / KYC / beneficial ownership', note:'Per party, plus a trust-level rollup.', fields:[
@@ -412,7 +412,7 @@
   ];
 
   function cellHTML(v, flag){
-    if(typeof v === 'string') return flag === 'no' ? '<span class="like rare" style="background:var(--ink-faint)">No</span>' : v;
+    if(typeof v === 'string') return flag === 'no' ? '<span class="like rare">No</span>' : v;
     if(v && v.like) return '<span class="like '+v.like+'">'+({definite:'Definite',maybe:'Maybe',rare:'Rarely'}[v.like])+'</span><span class="idnote">'+v.t+'</span>';
     if(v && v.pill) return '<span class="pill">'+v.pill+'</span>';
     if(v && v.public) return v.t+' <span class="note-public">(public)</span>';
